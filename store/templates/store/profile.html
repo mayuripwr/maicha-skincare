@@ -1,0 +1,88 @@
+{% extends 'store/base.html' %}
+
+{% block title %}My Profile — Maicha{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+  <!-- Profile Header -->
+  <div class="profile-hero fade-up">
+    <div class="profile-avatar">
+      {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" alt="{{ user.get_full_name }}" />
+      {% else %}
+        {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+      {% endif %}
+    </div>
+    <div class="profile-name">
+      <h2>{{ user.get_full_name|default:user.email }}</h2>
+      <p>{{ user.email }}</p>
+      <p style="margin-top:.3rem; color:var(--sage); font-size:.85rem;">
+        Member since {{ user.date_joined|date:"F Y" }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Edit Profile Form -->
+  <div class="profile-form-card fade-up">
+    <h3>Edit Profile</h3>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="form-error {% if 'success' in message.tags %}form-success{% endif %}"
+             style="{% if 'success' in message.tags %}background:#f0f9f1;border-color:var(--sage);color:#2e6b35;{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'profile' %}" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          {{ form.full_name }}
+          {% if form.full_name.errors %}<div class="form-error">{{ form.full_name.errors }}</div>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>Email (read-only)</label>
+          <input class="form-input" type="email" value="{{ user.email }}" disabled />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          {{ form.phone }}
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          {{ form.date_of_birth }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Profile Picture</label>
+        {{ form.avatar }}
+        {% if profile.avatar %}
+          <p style="font-size:.8rem;color:#8a7a6e;margin-top:.3rem;">
+            Current: <a href="{{ profile.avatar.url }}" target="_blank">View photo</a>
+          </p>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top:.5rem;">
+        Save Changes
+      </button>
+    </form>
+  </div>
+
+  <!-- Account Info -->
+  <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+    <a href="{% url 'logout' %}" class="btn btn-outline">Logout</a>
+    <a href="{% url 'products' %}" class="btn btn-sage">Continue Shopping</a>
+  </div>
+
+</div>
+{% endblock %}

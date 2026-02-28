@@ -1,0 +1,201 @@
+[
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Face Care",
+      "slug": "face-care",
+      "subtitle": "Serums, moisturisers & cleansers for radiant skin",
+      "description": "Our face care range is formulated with the finest botanical actives.",
+      "icon": "🌸",
+      "image": null,
+      "order": 1
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Body Care",
+      "slug": "body-care",
+      "subtitle": "Body oils, scrubs & butter for silky smooth skin",
+      "description": "Indulge your body with rich botanical formulas.",
+      "icon": "🧴",
+      "image": null,
+      "order": 2
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "Hair Care",
+      "slug": "hair-care",
+      "subtitle": "Nourishing oils, masks & herbal shampoos",
+      "description": "Feed your hair with Ayurvedic herbs and cold-pressed oils.",
+      "icon": "🌿",
+      "image": null,
+      "order": 3
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 4,
+    "fields": {
+      "name": "Herbal Kits",
+      "slug": "herbal-kits",
+      "subtitle": "Curated ritual sets — perfect for gifting",
+      "description": "Thoughtfully curated kits that bring the complete Maicha ritual.",
+      "icon": "🎁",
+      "image": null,
+      "order": 4
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Rose Glow Face Serum",
+      "slug": "rose-glow-face-serum",
+      "short_description": "Brightening serum with Damask rose, vitamin C & hyaluronic acid.",
+      "description": "A lightweight serum powered by vitamin C, Damask rose extract, and hyaluronic acid.",
+      "price": "899.00",
+      "original_price": "1199.00",
+      "image": "",
+      "image_hover": null,
+      "is_featured": true,
+      "is_bestseller": true,
+      "is_active": true,
+      "stock": 150,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "name": "Turmeric Brightening Mask",
+      "slug": "turmeric-brightening-mask",
+      "short_description": "Clay mask with turmeric, saffron & kaolin for instant glow.",
+      "description": "A weekly ritual mask that draws out impurities while turmeric works its magic.",
+      "price": "649.00",
+      "original_price": "849.00",
+      "image": "",
+      "image_hover": null,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_active": true,
+      "stock": 80,
+      "created_at": "2024-01-02T00:00:00Z",
+      "updated_at": "2024-01-02T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 3,
+    "fields": {
+      "category": 1,
+      "name": "Botanical Cleansing Balm",
+      "slug": "botanical-cleansing-balm",
+      "short_description": "Melts away makeup & SPF with jojoba, rosehip & lavender.",
+      "description": "A luxurious cleansing balm that dissolves impurities without stripping skin.",
+      "price": "749.00",
+      "original_price": null,
+      "image": "",
+      "image_hover": null,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_active": true,
+      "stock": 60,
+      "created_at": "2024-01-03T00:00:00Z",
+      "updated_at": "2024-01-03T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 4,
+    "fields": {
+      "category": 2,
+      "name": "Kokum Butter Body Lotion",
+      "slug": "kokum-butter-body-lotion",
+      "short_description": "Deep moisturising lotion with kokum butter, vetiver & jasmine.",
+      "description": "Melt-in texture that absorbs instantly, leaving skin velvety soft.",
+      "price": "549.00",
+      "original_price": "699.00",
+      "image": "",
+      "image_hover": null,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_active": true,
+      "stock": 200,
+      "created_at": "2024-01-04T00:00:00Z",
+      "updated_at": "2024-01-04T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 5,
+    "fields": {
+      "category": 2,
+      "name": "Coffee & Coconut Body Scrub",
+      "slug": "coffee-coconut-body-scrub",
+      "short_description": "Exfoliating scrub with arabica coffee, coconut & orange peel.",
+      "description": "A gritty, invigorating scrub that buffs away dead skin for glowing results.",
+      "price": "499.00",
+      "original_price": null,
+      "image": "",
+      "image_hover": null,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_active": true,
+      "stock": 120,
+      "created_at": "2024-01-05T00:00:00Z",
+      "updated_at": "2024-01-05T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 6,
+    "fields": {
+      "category": 3,
+      "name": "Brahmi & Amla Hair Oil",
+      "slug": "brahmi-amla-hair-oil",
+      "short_description": "Ayurvedic scalp oil with brahmi, amla, fenugreek & coconut.",
+      "description": "A traditional hair oil infused with 8 Ayurvedic herbs for lustrous hair.",
+      "price": "599.00",
+      "original_price": "799.00",
+      "image": "",
+      "image_hover": null,
+      "is_featured": false,
+      "is_bestseller": true,
+      "is_active": true,
+      "stock": 90,
+      "created_at": "2024-01-06T00:00:00Z",
+      "updated_at": "2024-01-06T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 7,
+    "fields": {
+      "category": 4,
+      "name": "The Glow Ritual Kit",
+      "slug": "glow-ritual-kit",
+      "short_description": "Face serum + Brightening mask + Cleansing balm — the full glow routine.",
+      "description": "Our bestselling trio curated into one beautiful kit.",
+      "price": "1999.00",
+      "original_price": "2497.00",
+      "image": "",
+      "image_hover": null,
+      "is_featured": true,
+      "is_bestseller": false,
+      "is_active": true,
+      "stock": 40,
+      "created_at": "2024-01-07T00:00:00Z",
+      "updated_at": "2024-01-07T00:00:00Z"
+    }
+  }
+]

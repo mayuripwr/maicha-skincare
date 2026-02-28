@@ -1,0 +1,230 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Maicha — Natural Skincare | Pure Botanicals{% endblock %}
+
+{% block content %}
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">✦ Botanical Luxury</span>
+    <h1>Skin that <em>glows</em> from within</h1>
+    <p>Discover formulas rooted in nature's purest botanicals — crafted for radiant, nourished skin every single day.</p>
+    <div class="hero-cta">
+      <a href="{% url 'products' %}" class="btn btn-primary">Shop the Collection</a>
+      <a href="{% url 'about' %}" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <!-- Placeholder for hero image — replace src with real image in media/ -->
+    <div class="img-placeholder" style="background: linear-gradient(135deg, #d4e8d7 0%, #e8d5c4 60%, #c4b09a 100%); height: 100%; min-height: 600px; font-size: 8rem;">
+      🌿
+    </div>
+    <div class="hero-image-overlay"></div>
+    <div class="hero-badge hero-badge-1">
+      <strong>100%</strong>
+      Natural Ingredients
+    </div>
+    <div class="hero-badge hero-badge-2">
+      <strong>₹499</strong>
+      Starting from
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ══════════════════════════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Free Shipping Over ₹999</span>
+    <span>Cruelty Free</span>
+    <span>100% Natural</span>
+    <span>Dermatologist Tested</span>
+    <span>Vegan Formulas</span>
+    <span>Sustainably Sourced</span>
+    <span>Made in India</span>
+    <span>No Parabens</span>
+    <span>No Sulphates</span>
+  </div>
+</div>
+
+<!-- ═══ COLLECTIONS ═══════════════════════════════════════════════ -->
+<section class="section collections">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="eyebrow">✦ Explore</span>
+      <h2>Our Collections</h2>
+      <div class="divider"></div>
+      <p>Each collection is thoughtfully formulated with nature's finest — from face to hair to body.</p>
+    </div>
+
+    <div class="collections-grid">
+      {% if categories %}
+        {% for category in categories %}
+        <div class="collection-card fade-up" data-category="{{ category.slug }}">
+          <span class="collection-icon">{{ category.icon|default:"🌸" }}</span>
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.subtitle }}</p>
+        </div>
+        {% endfor %}
+      {% else %}
+      <!-- Fallback static cards if no categories in DB yet -->
+      <div class="collection-card fade-up" data-category="face-care">
+        <span class="collection-icon">🌸</span>
+        <h3>Face Care</h3>
+        <p>Serums, moisturisers & cleansers</p>
+      </div>
+      <div class="collection-card fade-up" data-category="body-care">
+        <span class="collection-icon">🧴</span>
+        <h3>Body Care</h3>
+        <p>Oils, scrubs & body butters</p>
+      </div>
+      <div class="collection-card fade-up" data-category="hair-care">
+        <span class="collection-icon">🌿</span>
+        <h3>Hair Care</h3>
+        <p>Shampoos, masks & oils</p>
+      </div>
+      <div class="collection-card fade-up" data-category="herbal-kits">
+        <span class="collection-icon">🎁</span>
+        <h3>Herbal Kits</h3>
+        <p>Curated gift & ritual sets</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURED PRODUCTS ════════════════════════════════════════ -->
+<section class="section featured">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="eyebrow">✦ Handpicked</span>
+      <h2>Featured Formulas</h2>
+      <div class="divider"></div>
+    </div>
+
+    {% if featured_products %}
+    <div class="products-grid">
+      {% for product in featured_products %}
+      <div class="product-card fade-up">
+        <div class="product-image-wrap">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" />
+          {% else %}
+            <div class="img-placeholder">🌿</div>
+          {% endif %}
+          <span class="product-badge">Featured</span>
+          <div class="product-actions-overlay">
+            <button class="btn-cart-overlay">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="category-tag">{{ product.category.name }}</p>
+          <h4>{{ product.name }}</h4>
+          <p>{{ product.short_description }}</p>
+          <div class="product-price-row">
+            <div>
+              <span class="price-current">₹{{ product.price }}</span>
+              {% if product.original_price %}
+                <span class="price-original">₹{{ product.original_price }}</span>
+              {% endif %}
+            </div>
+            {% if product.discount_percent %}
+              <span class="price-discount">{{ product.discount_percent }}% off</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-products">
+      <span>🌱</span>
+      <p>Add products via the admin panel to see them here.</p>
+      <a href="/admin/" class="btn btn-outline mt-1">Go to Admin</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ═══ BESTSELLERS ══════════════════════════════════════════════ -->
+{% if bestsellers %}
+<section class="section bestsellers">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="eyebrow">✦ Most Loved</span>
+      <h2>Bestsellers</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="products-grid">
+      {% for product in bestsellers %}
+      <div class="product-card fade-up">
+        <div class="product-image-wrap">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" />
+          {% else %}
+            <div class="img-placeholder">✨</div>
+          {% endif %}
+          <span class="product-badge bestseller">Bestseller</span>
+          <div class="product-actions-overlay">
+            <button class="btn-cart-overlay">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="category-tag">{{ product.category.name }}</p>
+          <h4>{{ product.name }}</h4>
+          <p>{{ product.short_description }}</p>
+          <div class="product-price-row">
+            <div>
+              <span class="price-current">₹{{ product.price }}</span>
+              {% if product.original_price %}
+                <span class="price-original">₹{{ product.original_price }}</span>
+              {% endif %}
+            </div>
+            {% if product.discount_percent %}
+              <span class="price-discount">{{ product.discount_percent }}% off</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ═══ INGREDIENT HIGHLIGHT ═════════════════════════════════════ -->
+<section class="section" style="background: var(--cream-dark);">
+  <div class="container">
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; text-align:center;">
+      <div class="fade-up">
+        <div style="font-size:3rem; margin-bottom:1rem;">🌾</div>
+        <h3 style="font-size:1.3rem; margin-bottom:.5rem;">Turmeric & Saffron</h3>
+        <p style="font-size:.88rem;">Ancient Ayurvedic duo for radiant, even-toned skin.</p>
+      </div>
+      <div class="fade-up">
+        <div style="font-size:3rem; margin-bottom:1rem;">🥥</div>
+        <h3 style="font-size:1.3rem; margin-bottom:.5rem;">Virgin Coconut Oil</h3>
+        <p style="font-size:.88rem;">Cold-pressed nourishment that deeply hydrates.</p>
+      </div>
+      <div class="fade-up">
+        <div style="font-size:3rem; margin-bottom:1rem;">🌹</div>
+        <h3 style="font-size:1.3rem; margin-bottom:.5rem;">Damask Rose Extract</h3>
+        <p style="font-size:.88rem;">Antioxidant-rich petals that soothe and protect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ══════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <span class="eyebrow">✦ The Maicha Way</span>
+    <h2>Begin your skin ritual today</h2>
+    <p>From morning glow to night-time recovery — every product is designed for your skin's journey.</p>
+    <a href="{% url 'products' %}" class="btn btn-sage">Explore All Products</a>
+  </div>
+</section>
+
+{% endblock %}

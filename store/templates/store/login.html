@@ -1,0 +1,48 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Login — Maicha{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+
+  <div class="auth-visual">
+    <div class="auth-visual-logo">Maich<span>a</span></div>
+    <p>Welcome back — your skin ritual awaits.</p>
+    <div class="auth-visual-decor">M</div>
+  </div>
+
+  <div class="auth-form-panel">
+    <span class="eyebrow">✦ Welcome Back</span>
+    <h2>Sign in to Maicha</h2>
+    <p class="subtitle">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+
+    {% if form.non_field_errors %}
+    <div class="form-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'login' %}" novalidate>
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="id_email">Email Address</label>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="form-error">{{ form.email.errors }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        {{ form.password }}
+        {% if form.password.errors %}<div class="form-error">{{ form.password.errors }}</div>{% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" style="justify-content:center; margin-top:.5rem;">
+        Sign In →
+      </button>
+    </form>
+
+    <p class="form-link">
+      <a href="#">Forgot password?</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Maicha — Natural Skincare{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}Maicha — Pure botanical skincare rooted in nature's wisdom.{% endblock %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="{% static 'store/css/main.css' %}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ─── Flash Messages ──────────────────────────────────────────── -->
+{% if messages %}
+<div class="messages-container">
+  {% for message in messages %}
+  <div class="message-toast {{ message.tags }}">
+    {% if message.tags == 'success' %}✅{% elif message.tags == 'error' %}❌{% elif message.tags == 'warning' %}⚠️{% else %}ℹ️{% endif %}
+    <span>{{ message }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- ─── Navbar ───────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <!-- Logo -->
+    <div class="navbar-logo">
+      <a href="{% url 'home' %}">Maich<span>a</span></a>
+    </div>
+
+    <!-- Desktop Links -->
+    <div class="navbar-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About Us</a>
+      <a href="{% url 'products' %}">Products</a>
+    </div>
+
+    <!-- Actions -->
+    <div class="navbar-actions">
+      <!-- Cart Icon -->
+      <a href="#" class="nav-cart" title="Cart">
+        🛒 <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}" class="nav-btn-login">
+          👤 {{ user.first_name|default:user.email }}
+        </a>
+        <a href="{% url 'logout' %}" class="nav-btn-login" style="border-color: var(--sage);">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="nav-btn-login">Login</a>
+      {% endif %}
+
+      <!-- Hamburger -->
+      <div class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="navbar-mobile">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+    <a href="{% url 'products' %}">Products</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'profile' %}">My Profile</a>
+      <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'signup' %}">Create Account</a>
+    {% endif %}
+  </div>
+</nav>
+
+<!-- ─── Main Content ─────────────────────────────────────────────── -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ─── Footer ───────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="logo">Maich<span>a</span></div>
+      <p>Pure botanicals, ancient wisdom, modern science. Maicha crafts skincare that nourishes your skin and soul — sustainably, ethically, beautifully.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'products' %}">All Products</a></li>
+        <li><a href="{% url 'products' %}?category=face-care">Face Care</a></li>
+        <li><a href="{% url 'products' %}?category=body-care">Body Care</a></li>
+        <li><a href="{% url 'products' %}?category=hair-care">Hair Care</a></li>
+      </ul>
+    </div>
+
+    <!-- Help -->
+    <div class="footer-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Ingredients Glossary</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter & Contact -->
+    <div class="footer-col">
+      <h5>Stay in Touch</h5>
+      <p style="font-size:0.85rem; margin-bottom:1rem;">Subscribe for rituals, offers & botanical wisdom.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input class="newsletter-input" type="email" placeholder="your@email.com" />
+        <button type="submit" class="newsletter-btn">Join</button>
+      </form>
+      <div style="margin-top:1.5rem;">
+        <p style="font-size:0.85rem; margin-bottom:0.4rem;">📧 hello@maicha.in</p>
+        <p style="font-size:0.85rem;">📞 +91 98765 43210</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {% now "Y" %} Maicha. All rights reserved. Made with 🌿 in India.</p>
+    <p>100% Natural · Cruelty-Free · Sustainably Sourced</p>
+  </div>
+</footer>
+
+<script src="{% static 'store/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

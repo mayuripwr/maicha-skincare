@@ -1,0 +1,118 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Products — Maicha Natural Skincare{% endblock %}
+
+{% block content %}
+
+<!-- ═══ PAGE HEADER ═══════════════════════════════════════════════ -->
+<section class="products-page-header">
+  <span class="eyebrow">✦ Our Range</span>
+  <h1>All Products</h1>
+  <p style="max-width:520px;margin:.75rem auto 0;">Pure botanical formulas for every skin need — face, body, hair, and beyond.</p>
+</section>
+
+<!-- ═══ PRODUCTS CONTENT ══════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+
+    <!-- Category Filter Buttons -->
+    <div class="category-filter">
+      <button class="filter-btn active" data-category="all">All</button>
+      {% for category in categories %}
+        <button class="filter-btn" data-category="{{ category.slug }}">{{ category.name }}</button>
+      {% endfor %}
+    </div>
+
+    <!-- Categories & Products -->
+    {% if categories %}
+      {% for category in categories %}
+      <div class="category-section" data-category="{{ category.slug }}">
+        <div class="category-section-header">
+          <div>
+            <span class="eyebrow">✦ {{ category.name }}</span>
+            <h2>{{ category.name }}</h2>
+          </div>
+          <p>{{ category.subtitle }}</p>
+        </div>
+
+        {% if category.products.all %}
+        <div class="products-grid">
+          {% for product in category.products.all %}
+          {% if product.is_active %}
+          <div class="product-card fade-up">
+            <div class="product-image-wrap">
+              {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" />
+              {% else %}
+                <div class="img-placeholder">
+                  {% if category.icon %}{{ category.icon }}{% else %}🌿{% endif %}
+                </div>
+              {% endif %}
+
+              {% if product.is_bestseller %}
+                <span class="product-badge bestseller">Bestseller</span>
+              {% elif product.discount_percent %}
+                <span class="product-badge">{{ product.discount_percent }}% Off</span>
+              {% endif %}
+
+              <div class="product-actions-overlay">
+                <button class="btn-cart-overlay">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <p class="category-tag">{{ category.name }}</p>
+              <h4>{{ product.name }}</h4>
+              <p>{{ product.short_description }}</p>
+              <div class="product-price-row">
+                <div>
+                  <span class="price-current">₹{{ product.price }}</span>
+                  {% if product.original_price %}
+                    <span class="price-original">₹{{ product.original_price }}</span>
+                  {% endif %}
+                </div>
+                {% if product.discount_percent %}
+                  <span class="price-discount">{{ product.discount_percent }}% off</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-products">
+          <span>{{ category.icon|default:"🌱" }}</span>
+          <p>Products coming soon for {{ category.name }}.</p>
+        </div>
+        {% endif %}
+      </div><!-- end category-section -->
+      {% endfor %}
+
+    {% else %}
+    <!-- No categories yet -->
+    <div class="no-products">
+      <span>🌿</span>
+      <h3>Products Coming Soon</h3>
+      <p>Our shelves are being stocked with botanical goodness. Please check back soon!</p>
+      {% if user.is_staff %}
+        <a href="/admin/store/product/add/" class="btn btn-primary mt-2">Add Products via Admin</a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- ═══ CTA ═════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <span class="eyebrow">✦ New to Maicha?</span>
+    <h2>Build your perfect ritual</h2>
+    <p>Not sure where to start? Our skin quiz helps you discover the ideal Maicha routine.</p>
+    <a href="#" class="btn btn-sage">Take the Skin Quiz</a>
+  </div>
+</section>
+
+{% endblock %}
